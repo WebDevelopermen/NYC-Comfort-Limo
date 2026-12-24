@@ -1,0 +1,5 @@
+/* Only for the editor, so editing looks like the page. */
+.nccore-scene { padding: 2rem; background: linear-gradient(#1d3a6e, #7d9bcb 42%, #2c4c80 46%); }
+.nccore-empty { padding: 1.5rem; background: var(--blue); color: var(--white); border-radius: 10px; }
+.nccore-preview .map, .nccore-preview .signs { display: none; }
+.editor-styles-wrapper { background: var(--deep); color: var(--white); }

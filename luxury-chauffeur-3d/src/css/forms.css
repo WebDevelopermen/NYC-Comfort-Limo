@@ -1,0 +1,194 @@
+/* Booking and contact. One page, three steps, and a ticket that fills in as you type. */
+.nc-booking { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding: 0 var(--side) var(--pad); background: var(--deep); }
+.is-booking .nc-hero { padding-block: 1.2rem .3rem; }
+.is-booking .nc-hero h1 { font-size: clamp(1.9rem, 2.9vw, 2.9rem); max-width: none; }
+.is-booking .nc-hero-text > :not(h1) { display: none; }
+.is-booking { --form-top: calc(var(--header) + 3.6rem); }
+html:has(.is-booking) { scroll-padding-top: 13rem; }
+.nc-step { padding: 2.2rem 0 2.4rem; border-top: 1.5px solid var(--line); scroll-margin-top: 0; }
+/* The road through the form: done stops are amber, the present stop is lit. It stays in view and shows the price on small screens too. */
+.nc-progress { position: sticky; z-index: 9; top: var(--header); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .3rem 1.6rem; margin: .9rem 0 1.5rem; padding: .95rem 1.4rem .75rem; border-radius: 14px; background: var(--blue); box-shadow: 0 0 0 .6rem var(--deep); }
+.nc-progress ol { display: grid; grid-template-columns: repeat(4, 1fr); }
+.nc-progress li { position: relative; }
+.nc-progress li + li::before, .nc-progress li + li::after { content: ''; position: absolute; top: 20px; right: calc(50% + 28px); width: calc(100% - 56px); height: 4px; border-radius: 2px; background: var(--line); }
+.nc-progress li + li::after { background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.nc-progress li.is-reached::after { transform: none; }
+.nc-progress a { display: grid; justify-items: center; gap: .4rem; color: var(--sky); font-weight: 600; line-height: 1.2; text-decoration: none; }
+.nc-dot { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--deep); transition: background .3s, border-color .3s, color .3s, box-shadow .3s; }
+.nc-dot svg { grid-area: 1 / 1; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nc-dot .is-check { stroke-width: 2.8; visibility: hidden; }
+.nc-progress .is-done .nc-dot { border-color: var(--amber); color: var(--amber); }
+.nc-progress .is-reached.is-done a:not([aria-current]) .nc-dot { background: var(--amber); color: var(--ink); }
+.nc-progress .is-reached.is-done a:not([aria-current]) :is(.is-icon) { visibility: hidden; }
+.nc-progress .is-reached.is-done a:not([aria-current]) .is-check { visibility: visible; }
+.nc-progress .is-reached a { color: var(--white); }
+.nc-progress a[aria-current] { font-weight: 700; }
+.nc-progress a[aria-current] .nc-dot { background: var(--white); border-color: var(--white); color: var(--ink); box-shadow: 0 0 0 4px var(--blue), 0 0 0 7px var(--amber); }
+.nc-progress a:hover .nc-dot { border-color: var(--white); }
+.nc-lead { margin: -.7rem 0 1.4rem; color: var(--sky); font-size: 1.1rem; }
+.nc-now:empty { display: none; }
+.admin-bar .nc-progress { top: calc(var(--header) + var(--wp-admin--admin-bar--height, 0px)); }
+.nc-now { margin-left: auto; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nc-stops:empty { display: none; }
+.nc-stop-row { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: center; margin: .9rem 0 0 2.2rem; }
+.nc-stop-row label { grid-column: 1 / -1; }
+.nc-stops-add { margin: .4rem 0 0 2.2rem; }
+.nc-pick-fit { font-weight: 600; }
+.nc-estimate { margin-top: 1rem; padding: 1rem 1.1rem .9rem; border-radius: 10px; background: var(--white); color: var(--ink); }
+.nc-estimate h2 { font-size: 1.15rem; letter-spacing: -.01em; margin-bottom: .3rem; }
+.nc-ticket .nc-estimate dl div { display: flex; justify-content: space-between; padding: .12rem 0; }
+.nc-ticket .nc-estimate :is(dt, dd) { color: var(--quiet-ink); font-weight: 400; font-variant-numeric: tabular-nums; }
+.nc-ticket .nc-estimate dd { white-space: nowrap; }
+.nc-estimate-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: .5rem; padding-top: .6rem; border-top: 1.5px solid var(--line-ink); font-weight: 700; }
+.nc-estimate-total strong { font-size: 1.9rem; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.nc-form .nc-step { padding: .5rem 0 0; border-top: 0; }
+.nc-step h2:focus { outline: 0; }
+.nc-next { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.6rem; margin-top: 1.6rem; }
+.nc-send { margin-top: 1.4rem; }
+.nc-seats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.6rem; }
+.nc-seats h3 { grid-column: 1 / -1; }
+.nc-seats .nc-check { margin: 0; min-height: 58px; padding: .5rem .9rem; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--blue); line-height: 1.25; transition: border-color .2s; }
+.nc-seats .nc-check:hover { border-color: var(--white); }
+.nc-seats .nc-check:has(:checked) { border-color: var(--amber); }
+.nc-review { margin-bottom: 1.4rem; border-radius: 14px; background: var(--blue); padding: .5rem 1.4rem; }
+.nc-review div { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1rem; align-items: center; min-height: 52px; padding: .3rem 0; }
+.nc-review div + div { border-top: 1.5px solid var(--line); }
+.nc-review dt { color: var(--sky); }
+.nc-review dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.nc-seats h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0; }
+.nc-more { margin: 1rem 0 1.1rem; border-block: 1.5px solid var(--line); }
+.nc-more summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; cursor: pointer; }
+.nc-more summary::after { content: ''; width: .6rem; height: .6rem; margin-right: .4rem; border: solid var(--amber); border-width: 0 2.5px 2.5px 0; rotate: 45deg; transition: rotate .2s; }
+.nc-more[open] summary::after { rotate: 225deg; }
+.nc-more .nc-row { margin: .2rem 0 1.4rem; }
+.nc-pay-total { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.4rem 1.1rem; border-radius: 14px; background: var(--white); color: var(--ink); font-weight: 700; }
+.nc-pay-total strong { font-size: clamp(2.2rem, 4.4vw, 3.4rem); letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+.nc-pay-note { margin-top: 1rem; max-width: 36rem; font-size: 1.12rem; }
+.nc-cancel { margin-top: 1rem; max-width: 36rem; color: var(--sky); }
+.nc-promo { display: grid; grid-template-columns: minmax(0, 16rem) auto; gap: .4rem 1rem; align-items: end; justify-content: start; margin-top: 1.3rem; }
+.nc-promo:has(.field-error) { align-items: center; }
+.nc-promo-note { grid-column: 1 / -1; }
+.nc-promo-note:empty { display: none; }
+.nc-button--quiet { min-height: 52px; background: var(--mid); color: var(--white); }
+.nc-step legend { float: left; width: 100%; margin-bottom: 1.3rem; }
+.nc-step legend + * { clear: both; }
+.nc-step h2 { font-size: clamp(1.8rem, 2.8vw, 2.6rem); }
+.nc-input { min-width: 0; }
+.nc-input label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.nc-input :is(input, select, textarea) { width: 100%; min-height: 52px; padding: .55rem .95rem .4rem; background: var(--blue); border: 1.5px solid var(--line-strong); border-radius: 8px; color: var(--white); font-size: 1.1rem; color-scheme: dark; transition: border-color .2s; }
+.nc-input textarea { display: block; min-height: 7rem; resize: vertical; line-height: 1.45; }
+.nc-input ::placeholder { color: var(--sky); opacity: 1; }
+.nc-input :is(input, select, textarea):hover { border-color: var(--white); }
+.nc-input :is(input, select, textarea):focus-visible { outline: 3px solid var(--amber); outline-offset: 0; border-color: var(--amber); }
+[aria-invalid=true] { border-color: #ff9d80 !important; }
+.nc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 1.1rem; margin-top: 1.1rem; align-items: end; }
+.nc-row:has(.field-error) { align-items: start; }
+.nc-step legend + .nc-row { margin-top: 0; }
+.nc-row + .nc-input, .nc-input + .nc-input { margin-top: 1.1rem; }
+.nc-check { display: flex; gap: .7rem; align-items: center; min-height: 44px; margin-top: .4rem; cursor: pointer; font-weight: 600; }
+.nc-check input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--amber); }
+.nc-check span { padding-top: .15rem; }
+.nc-modes { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--blue); border-radius: 10px; padding: 5px; margin-bottom: 1.4rem; }
+.nc-modes label { position: relative; cursor: pointer; }
+.nc-modes input { position: absolute; opacity: 0; }
+.nc-modes span { display: grid; place-items: center; text-align: center; min-height: 46px; padding: .15rem .4rem 0; border-radius: 7px; line-height: 1.15; }
+.nc-modes :checked + span { background: var(--white); color: var(--ink); font-weight: 700; }
+.nc-modes :focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+.nc-points { position: relative; padding-left: 2.2rem; }
+.nc-points::before { content: ''; position: absolute; left: 7px; top: 3.5rem; bottom: 1.7rem; width: 4px; background: var(--amber); }
+.nc-points .nc-input + .nc-input { margin-top: .9rem; }
+.nc-points .nc-input { position: relative; }
+.nc-points .nc-input::before { content: ''; position: absolute; left: -2.2rem; top: 2.8rem; width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--amber); background: var(--deep); }
+.nc-points .nc-input:last-child::before { background: var(--amber); }
+.nc-form .route-note { margin: .5rem 0 0 2.2rem; min-height: 0; }
+.nc-form .route-note:empty { margin: 0; }
+
+.nc-picks { display: grid; gap: .6rem; margin-top: .8rem; }
+.nc-pick { position: relative; display: grid; grid-template-columns: 7.5rem 1fr auto; gap: 1.1rem; align-items: center; padding: .55rem 1.1rem .55rem .55rem; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; transition: background .2s, border-color .2s, opacity .3s; }
+.nc-pick input { position: absolute; opacity: 0; }
+.nc-pick img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+.nc-pick strong, .nc-pick small { display: block; }
+.nc-pick strong { font-size: 1.15rem; line-height: 1.2; }
+.nc-pick small { color: var(--sky); font-size: .95rem; }
+.nc-pick-price { white-space: pre-line; text-align: right; font-weight: 600; max-width: 8rem; line-height: 1.25; }
+.nc-pick-price::first-line { font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
+.nc-pick:hover { background: var(--blue); border-color: var(--line-strong); }
+.nc-pick:has(:checked) { background: var(--white); color: var(--ink); border-color: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
+.nc-pick:has(:checked) small { color: var(--quiet-ink); }
+.nc-pick:has(:focus-visible) { outline: 3px solid var(--amber); outline-offset: 2px; }
+.nc-pick.is-small:not(:has(:checked)) img { opacity: .4; }
+.nc-pick.is-small:not(:has(:checked)) { color: var(--sky); }
+.nc-trap { position: absolute; left: -9999px; }
+.nc-send { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.6rem; }
+.nc-send .nc-quiet { flex-basis: 100%; max-width: 36rem; }
+.nc-form-message { flex-basis: 100%; }
+.nc-form-message:empty { display: none; }
+.nc-form-message.is-error { padding: .9rem 1.1rem .75rem; border-radius: 8px; background: #ffd0c2; color: #551500; font-weight: 600; }
+.cf-turnstile { margin-top: 1.1rem; }
+
+.nc-ticket { position: sticky; top: calc(var(--header) + 1rem); max-height: calc(100vh - var(--header) - 2rem); overflow-y: auto !important; background: var(--blue); border-radius: 14px; overflow: hidden; }
+.nc-ticket-map { position: relative; overflow: hidden; height: clamp(14rem, 44vh, 28rem); transition: height .5s var(--ease); background: url(../../assets/images/map-booking.webp) center / cover, linear-gradient(#1d3a6e, #7d9bcb 30%, #2c4c80 36%); }
+@media (min-width: 1001px) { .nc-ticket:has(.nc-estimate:not([hidden])) .nc-ticket-map { height: clamp(9rem, 26vh, 16rem); } }
+.nc-ticket-map canvas { width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+.map-ready .nc-ticket-map canvas { opacity: 1; }
+.nc-ticket-text { padding: 1.4rem 1.6rem 1.3rem; }
+.nc-ticket-miles { margin-bottom: .8rem; color: var(--sky); }
+.nc-ticket-miles strong { margin-right: .4rem; color: var(--white); font-size: 2.6rem; letter-spacing: -.035em; line-height: 1; display: inline-block; font-variant-numeric: tabular-nums; }
+.nc-ticket dl div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: .35rem 0; }
+.nc-ticket dt { color: var(--sky); }
+.nc-ticket dd { font-weight: 600; overflow-wrap: anywhere; }
+.nc-ticket-rate { margin-top: .8rem; padding-top: .9rem; border-top: 1.5px solid var(--line); }
+
+.nc-done { grid-column: 1; padding: 2.4rem; border-radius: 14px; background: var(--blue); color: var(--white); outline: 2px solid var(--white); outline-offset: -8px; }
+.nc-done p { margin-top: 1rem; max-width: 34rem; font-size: 1.16rem; }
+.nc-done .nc-quiet { color: var(--sky); }
+.nc-done .nc-reference { margin-top: .1rem; font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.02em; line-height: 1.1; }
+.nc-closed p { margin-top: 1rem; font-size: 1.16rem; max-width: 34rem; }
+.nc-closed .nc-link { margin-right: 1.5rem; }
+
+/* Contact page: white, so the same fields turn dark on light. */
+.nc-contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.nc-ways { background: var(--blue); color: var(--white); --focus: var(--amber); border-radius: 14px; outline: 2px solid var(--white); outline-offset: -8px; padding: 2.3rem 2.1rem 1.9rem; }
+.nc-ways h2 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); margin-bottom: 1.3rem; }
+.nc-contact .nc-ways .nc-quiet { color: var(--sky); }
+.nc-ways a span { color: var(--sky); }
+.nc-ways a { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; gap: 1rem; padding: 1.1rem 0 .9rem; border-top: 1.5px solid var(--line); text-decoration: none; }
+.nc-ways strong { font-size: clamp(1.15rem, 1.45vw, 1.35rem); letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.nc-ways a:hover strong { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--amber); }
+.nc-ways p { padding-top: 1.1rem; border-top: 1.5px solid var(--line); }
+.nc-contact .nc-form h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+.nc-contact .nc-input :is(input, select, textarea) { background: #fff; color: var(--ink); border-color: #6f82a0; color-scheme: light; }
+.nc-contact .nc-input :is(input, select, textarea):focus-visible { outline-color: #7a4f00; border-color: #7a4f00; }
+.nc-contact .nc-form > .nc-input { margin-top: 1.1rem; }
+.nc-contact .field-error { color: #a12a06; }
+.nc-contact .nc-send { margin-top: 1.4rem; }
+.nc-contact .nc-button:hover { background: var(--ink); color: var(--white); }
+
+@media (max-width: 1000px) {
+  .nc-booking, .nc-contact { grid-template-columns: minmax(0, 1fr); }
+  .nc-ticket { position: static; max-height: none; }
+  .nc-ticket-map { height: 17rem; }
+}
+@media (max-width: 560px) {
+  .nc-row { grid-template-columns: 1fr 1fr; }
+  .nc-row .nc-input:has([name=flight]), #you .nc-row .nc-input, .nc-contact .nc-row .nc-input { grid-column: 1 / -1; }
+  .nc-pick { grid-template-columns: 5.6rem 1fr; gap: .2rem .9rem; }
+  .nc-pick img { grid-row: 1 / 3; }
+  .nc-pick-price { grid-column: 2; text-align: left; max-width: none; }
+  .nc-ways a { grid-template-columns: 1fr; gap: .1rem; }
+  .nc-ways { padding: 1.9rem 1.5rem 1.5rem; }
+  .nc-progress { grid-template-columns: 1fr; padding: .7rem .4rem .5rem; }
+  .nc-progress a { font-size: .92rem; gap: .3rem; }
+  .nc-dot { width: 38px; height: 38px; }
+  .nc-dot svg { width: 20px; height: 20px; }
+  .nc-progress li + li::before, .nc-progress li + li::after { top: 17px; right: calc(50% + 26px); width: calc(100% - 52px); }
+  .nc-now { margin: .1rem auto 0; padding-top: .35rem; font-size: 1rem; }
+  .nc-seats { grid-template-columns: 1fr; }
+  .nc-review { padding: .4rem 1rem; }
+  .nc-review div { grid-template-columns: 3.6rem 1fr auto; gap: .7rem; }
+  .nc-points { padding-left: 1.8rem; }
+  .nc-points .nc-input::before { left: -1.8rem; }
+  .nc-stop-row, .nc-stops-add, .nc-form .route-note { margin-left: 1.8rem; }
+  .nc-done { padding: 1.9rem 1.6rem; }
+  .nc-send .nc-button { width: 100%; }
+}

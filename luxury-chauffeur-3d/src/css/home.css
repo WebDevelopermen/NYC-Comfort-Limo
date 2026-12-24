@@ -1,0 +1,149 @@
+/* The approved Blue Hour homepage: fixed city map, road index, planner, scenes. */
+.map { position: fixed; inset: 0; height: 100lvh; background: url(../../assets/images/map-home.webp) center / cover, linear-gradient(#1d3a6e, #7d9bcb 42%, #2c4c80 46%); }
+@media (max-width: 820px) { .map { background-image: url(../../assets/images/map-home-phone.webp), linear-gradient(#1d3a6e, #7d9bcb 42%, #2c4c80 46%); } }
+.map canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .35s; }
+.map-ready .map canvas { opacity: 1; }
+.map::after { content: ''; position: absolute; inset: 0 0 auto; height: 8rem; background: linear-gradient(rgb(14 27 51 / .7), transparent); pointer-events: none; }
+.signs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* Map labels follow the shape of American guide signs. */
+.sign { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: auto; white-space: nowrap; min-height: 44px; display: grid; place-items: center; will-change: transform; transition: opacity .3s; }
+.sign span { display: block; background: var(--blue); border: 1.5px solid var(--white); border-radius: 6px; padding: .32rem .7rem .2rem; font-weight: 600; line-height: 1.2; transition: background .2s, color .2s; }
+.sign::after { content: ''; position: absolute; left: var(--pin, 50%); top: calc(50% + 15px); width: 1.5px; height: 22px; background: var(--white); }
+.sign span[data-end]::before { content: attr(data-end); font-weight: 400; }
+.sign.under::after { top: auto; bottom: calc(50% + 15px); }
+.sign:hover span { background: var(--white); color: var(--ink); }
+.sign.on { z-index: 3; }
+.sign.on span { background: var(--amber); border-color: var(--amber); color: var(--ink); font-weight: 700; }
+.sign.on::after { height: 29px; background: var(--amber); }
+.sign.off { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Chapter index on the right edge: the road, with the visitor's place on it. */
+.exits { position: fixed; z-index: 20; right: var(--gutter); top: 50%; translate: 0 -50%; display: grid; justify-items: end; background: var(--blue); border-radius: 14px; padding: .5rem 1rem; transition: opacity .3s, visibility .3s; }
+.at-foot .exits { opacity: 0; visibility: hidden; }
+.exits::before { content: ''; position: absolute; right: calc(1rem + 5px); top: 32px; bottom: 32px; width: 2px; background: var(--white); }
+.exits a { position: relative; min-height: 48px; display: grid; align-items: center; padding-right: 1.6rem; text-decoration: none; font-weight: 600; }
+.exits a::before { content: ''; position: absolute; right: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); border: 2px solid var(--white); transition: .3s; }
+.exits a:hover { text-decoration: underline; text-underline-offset: .3em; }
+/* Most screens need the room for the page. The index is a slim road until someone points at it or tabs to it. */
+.has-map { --rail: 11.5rem; }
+@media (max-width: 1599px) {
+  .has-map { --rail: calc(var(--gutter) + 3.6rem); }
+  .exits { padding: .4rem 0; background: rgb(22 41 75 / .82); }
+  .exits::before { right: calc(.65rem + 5px); top: 28px; bottom: 28px; }
+  .exits a { min-height: 44px; padding: 0 calc(.65rem + 12px) 0 .65rem; }
+  .exits a::before { right: .65rem; }
+  .exits a span { width: 0; overflow: hidden; opacity: 0; white-space: nowrap; transition: opacity .2s; }
+  .exits:is(:hover, :focus-within) { background: var(--blue); }
+  .exits:is(:hover, :focus-within) a { padding-right: calc(.65rem + 1.6rem); }
+  .exits:is(:hover, :focus-within) a span { width: auto; opacity: 1; }
+}
+.exits [aria-current]::before { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 0 5px rgb(255 176 0 / .3); }
+
+/* Low windows: keep the road above the flat planner. */
+@media (max-width: 1120px), (max-width: 1599px) and (max-height: 800px) {
+  .exits { top: 40%; }
+  .exits a { min-height: 34px; }
+  .exits::before { top: 23px; bottom: 23px; }
+}
+
+.has-map main, .has-map .foot { position: relative; }
+.has-map main, .has-map .entry-content { pointer-events: none; }
+.has-map :is(.cars, .nc-sec, .sheet, .planner, .ride-links a) { pointer-events: auto; }
+/* The form is the first thing on the page. The road it describes is drawn beside it. */
+.ride { position: relative; min-height: 100svh; padding: 5.6rem var(--gutter) var(--gutter); }
+.ride h1 { max-width: 11em; margin-bottom: 1.1rem; font-size: clamp(2rem, min(2.9vw, 5.4vh), 2.9rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; text-wrap: balance; text-shadow: 0 1px 24px rgb(14 27 51 / .6); }
+.ride-text { margin: -.3rem 0 1.1rem; max-width: 25rem; text-shadow: 0 1px 12px rgb(14 27 51 / .7); }
+.ride-miles { position: absolute; right: calc(var(--rail) + 1rem); bottom: calc(var(--gutter) + .5rem); text-align: right; text-shadow: 0 1px 30px rgb(14 27 51 / .7); }
+.ride-miles strong { display: block; font-size: clamp(3rem, 6.4vw, 6.4rem); letter-spacing: -.04em; line-height: .9; font-variant-numeric: tabular-nums; }
+.ride-miles span { font-weight: 600; font-size: 1.15rem; }
+
+.planner { width: min(25rem, 100%); background: var(--blue); border-radius: 14px; padding: 1.15rem; scroll-margin: 5rem; }
+.modes { display: grid; grid-template-columns: 1fr 1.1fr 1.15fr; background: var(--deep); border-radius: 8px; padding: 4px; }
+.modes label { position: relative; cursor: pointer; }
+.modes input { position: absolute; opacity: 0; }
+.modes span { display: grid; place-items: center; white-space: nowrap; font-size: 1rem; min-height: 44px; border-radius: 6px; padding-top: .15rem; color: var(--white); }
+.modes :checked + span { background: var(--white); color: var(--ink); font-weight: 700; }
+.modes :focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.points { position: relative; margin: .9rem 0; }
+.points::before { content: ''; position: absolute; left: 7px; top: 40px; bottom: 34px; width: 3px; background: var(--amber); }
+.point { position: relative; padding: .35rem 0 .35rem 2rem; }
+.point::before { content: ''; position: absolute; left: 1px; top: 34px; width: 15px; height: 15px; border-radius: 50%; background: var(--blue); border: 3px solid var(--amber); }
+.point:last-of-type::before, .swap + .point::before { background: var(--amber); }
+.planner label { font-size: .95rem; color: var(--sky); }
+.point label { display: block; }
+.planner input:not([type=radio]) { width: 100%; min-height: 40px; background: transparent; border: 0; border-bottom: 1.5px solid var(--line-strong); border-radius: 0; padding: .1rem 0 0; font-size: 1.22rem; font-weight: 600; color: var(--white); color-scheme: dark; transition: border-color .2s; }
+.planner input:hover { border-color: var(--white); }
+.planner input:not([type=radio]):is(:focus-visible, :focus-within) { outline: 0; border-color: var(--amber); box-shadow: 0 2px var(--amber); }
+.swap { position: absolute; z-index: 2; right: 0; top: 50%; translate: 0 -50%; display: grid; place-items: center; align-content: center; gap: .15rem; width: 4rem; height: 4rem; padding: .1rem 0 0; font-size: .95rem; line-height: 1.2; font-weight: 600; background: var(--mid); border-radius: 8px; transition: .2s; }
+.swap svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.swap:hover { background: var(--white); color: var(--ink); }
+.when { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.1rem; }
+.planner .go { width: 100%; margin-top: 1.1rem; }
+.route-note { margin-top: .75rem; font-size: .95rem; color: var(--sky); min-height: 1.5em; }
+.route-note { transition: opacity .3s; }
+.route-note.waits { opacity: 0; transition: none; }
+
+/* Places that match while you type. White like a road sign, so it stands out from the form. */
+.has-suggest { position: relative; }
+.nc-suggest { position: absolute; z-index: 8; right: 0; padding: .4rem; border-radius: 12px; background: var(--white); color: var(--ink); box-shadow: 0 18px 44px rgb(4 10 24 / .55); }
+.nc-suggest [role=listbox] { max-height: min(21rem, 46vh); overflow-y: auto; overscroll-behavior: contain; }
+.nc-suggest [role=option] { display: grid; grid-template-columns: 1.5rem 1fr; gap: .75rem; align-items: center; min-height: 52px; padding: .45rem .7rem .35rem; border-radius: 8px; cursor: pointer; }
+.nc-suggest svg { width: 1.5rem; height: 1.5rem; margin-top: -.15rem; fill: var(--mid); }
+.nc-suggest :is(strong, small) { display: block; overflow-wrap: anywhere; line-height: 1.25; }
+.nc-suggest strong { font-size: 1.05rem; font-weight: 700; }
+.nc-suggest small { font-size: .9rem; color: var(--quiet-ink); }
+.nc-suggest [role=option]:hover { background: #dfe8f5; }
+.nc-suggest [aria-selected=true] { background: var(--amber) !important; }
+.nc-suggest [aria-selected=true] :is(small, strong) { color: var(--ink); }
+.nc-suggest [aria-selected=true] svg { fill: var(--ink); }
+.nc-suggest-hint { margin: 0; padding: .7rem .8rem .6rem; font-size: .95rem; color: var(--quiet-ink); }
+.nc-suggest-hint:empty { display: none; }
+.has-suggest input { text-overflow: ellipsis; }
+/* Both lines stop before the Swap button, which stands between them. The matches still use the full width. */
+.planner:not(:has([value=hourly]:checked)) .points .point :is(input, .field-error) { width: calc(100% - 5rem); }
+.field-error { display: block; color: var(--error); font-size: .9rem; line-height: 1.35; margin-top: .35rem; }
+
+.scene { min-height: 105vh; display: flex; align-items: center; padding-inline: var(--gutter); }
+.ride + .scene { margin-top: 20vh; }
+.sheet { width: min(29rem, 100%); background: var(--blue); border-radius: 14px; padding: 2rem 1.9rem 1.8rem; }
+.scene h2 { font-size: clamp(2rem, 3.2vw, 3.1rem); }
+.sheet p { margin: .9rem 0 1.2rem; font-size: 1.12rem; }
+.sheet .nc-actions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 0; }
+.nc-actions a { display: inline-grid; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: .3em; }
+.nc-actions a:first-child { font-weight: 700; color: var(--amber); text-decoration-thickness: 2px; }
+.nc-actions a:hover { color: var(--white); text-decoration-thickness: 3px; }
+.scene--wide .sheet { width: min(37rem, 100%); }
+
+.airports { min-height: 130vh; }
+.airports h2 { margin-bottom: 1.3rem; }
+.airport-list a { display: grid; grid-template-columns: 4.9rem 1fr auto; align-items: center; gap: .8rem; min-height: 66px; border-top: 1.5px solid var(--line); text-decoration: none; transition: background .2s, padding .4s var(--ease); }
+.airport-list strong { font-size: 2.1rem; letter-spacing: -.03em; line-height: 1; padding-top: .25rem; }
+.airport-list a:is(:hover, :focus-visible) { background: var(--amber); color: var(--ink); padding-inline: .8rem; }
+.sheet .small { font-size: .95rem; color: var(--sky); margin: 1rem 0 0; }
+
+.scene--contact { min-height: 115vh; }
+.scene--contact h2 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+.scene--contact p { margin: .8rem 0 0; }
+.scene--contact .nc-button-row { margin-top: 1.3rem; }
+.scene--contact .go { width: 100%; }
+.scene--contact .nc-contact-details { margin-top: 1.1rem; }
+
+.has-map .nc-sec { padding-inline: var(--gutter) var(--rail); }
+.has-map .cars { padding-right: var(--gutter); }
+
+@media (max-width: 820px) {
+  .exits { display: none; }
+  .has-map .nc-sec { padding-right: var(--gutter); }
+  .ride { padding: 5rem 0 0; min-height: 150svh; }
+  .ride-copy { padding: 0 var(--gutter); }
+  .ride h1 { font-size: clamp(1.75rem, 8vw, 2.6rem); max-width: none; margin-bottom: .9rem; }
+  .ride-miles { right: auto; left: var(--gutter); bottom: 5.5rem; text-align: left; }
+  .planner { width: auto; margin-inline: .6rem; padding: 1.1rem 1rem 1.2rem; scroll-margin: 5rem; }
+  .scene { min-height: 120svh; align-items: end; padding: 0 .6rem 5.2rem; }
+  .ride + .scene { margin-top: 0; }
+  .sheet { padding: 1.5rem 1.3rem 1.2rem; }
+  .airports { min-height: 150svh; padding-bottom: 6rem; }
+  .airport-list a { grid-template-columns: 4.6rem 1fr auto; }
+  .scene--contact { padding-bottom: 6rem; }
+}
+@media (max-width: 359px) { .modes { grid-template-columns: 1fr 1fr; } }
