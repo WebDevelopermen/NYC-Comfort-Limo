@@ -1,8 +1,0 @@
-{
-  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "landingPage": "/",
-  "steps": [
-    { "step": "activatePlugin", "pluginPath": "nyc-comfort-core/nyc-comfort-core.php" },
-    { "step": "activateTheme", "themeFolderName": "luxury-chauffeur-3d" }
-  ]
-}
